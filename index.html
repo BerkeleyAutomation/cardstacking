@@ -135,8 +135,8 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <p class="aff">University of California, Berkeley</p>
   <a class="logo" href="https://autolab.berkeley.edu/"><img src="media/autolab.svg" width="295" height="90" alt="AUTOLab"></a>
   <div class="btns"><a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART toolkit</a><a class="btn" href="#sim2real">Ten builds in a row</a></div>
-  <figure><div class="frame" data-speed="1×"><video data-v="hero" aria-label="Two robot arms build a five-card structure in real time"></video></div>
-  <figcaption class="cap">The real robot stacks five cards in 92 seconds, shown in real time.</figcaption></figure>
+  <figure><div class="frame" data-speed="4×"><video data-v="hero" aria-label="Two robot arms build a five-card structure at four times real speed"></video></div>
+  <figcaption class="cap">The real robot stacks five cards in 92 seconds, shown at 4×.</figcaption></figure>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -189,10 +189,10 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
 <section class="band" id="arms"><div class="wrap wide">
   <h2>Two arms, one graph, working in parallel</h2>
   <p class="lead">Each graph step belongs to one arm, or to both. Steps that don't depend on each other run at the same time, and the arms meet only when a card needs two hands.</p>
-  <div class="arms"><div class="frame" data-speed="3×"><video data-v="arms3x" id="av" aria-label="The real build at three times speed, each gripper labelled with its current step"></video></div>
+  <div class="arms"><div class="frame" data-speed="1×"><video data-v="arms1x" id="av" aria-label="The real build in real time, each gripper labelled with its current step"></video></div>
     <div class="lanes" tabindex="0" role="region" aria-label="What each arm does over the 92 seconds"><div id="lanes"></div></div>
     <div class="key"><span><i style="background:var(--left)"></i>Left arm on its own</span><span><i style="background:var(--right)"></i>Right arm on its own</span><span><i style="background:var(--team)"></i>Both arms together</span><span><i style="background:var(--wait)"></i>Waiting or finished</span></div>
-    <p class="cap" style="text-align:center">Real robot at 3×. Click a step to jump to it.</p></div>
+    <p class="cap" style="text-align:center">Real robot at 1×. Click a step to jump to it.</p></div>
   <div class="frame gbox" tabindex="0" role="region" aria-label="Policy graph"><svg viewBox="8 84 1864 384" id="graph" role="img" aria-label="Policy graph with one lane per arm. Steps for both arms sit between the lanes. Dashed links show where one arm waits for the other."><defs><marker id="ah-left" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ah-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker><marker id="ah-both" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ah-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#62758f"/></marker></defs><rect x="12" y="88" width="1856" height="54" rx="10" fill="#eef2fd"/><text class="rowl" x="24" y="120.0" fill="#2563eb">Left arm</text>
 <rect x="12" y="146" width="1856" height="54" rx="10" fill="#f4effb"/><text class="rowl" x="24" y="178.0" fill="#7c3aed">Both arms</text>
 <rect x="12" y="204" width="1856" height="54" rx="10" fill="#fff0e6"/><text class="rowl" x="24" y="236.0" fill="#ea580c">Right arm</text>
@@ -340,7 +340,7 @@ const B=[{"id":"p8b_s40","h":0.8,"m":0.875,"g":[2,1,0,0,2,0,2,0],"s":1},{"id":"c
 // the timeline jumps around in its video, so that one is fetched whole: seeking then works on any host
 const whole=v=>fetch(v._s).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b)}).catch(()=>{v.src=v._s});
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target._v||e.target;v._on=e.isIntersecting;if(!v._on)return v.pause();if(!v._go)v._go=v.id==='av'?whole(v):Promise.resolve(v.src=v._s);v._go.then(()=>{if(v._on&&!calm)v.play().catch(()=>{if(!e.target._v&&v._on)v.controls=true})})}),{rootMargin:'200px'});
-const prep=(v,n)=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.poster=M+n+'.jpg';v.preload='auto';v._s=M+n+'.mp4'+(n==='hero'?'?v=1x':'');if(calm)v.controls=true};
+const prep=(v,n)=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.poster=M+n+'.jpg';v.preload='auto';v._s=M+n+'.mp4'+(n==='hero'?'?v=4x':'');if(calm)v.controls=true};
 $$('video[data-v]').forEach(v=>{prep(v,v.dataset.v);seen.observe(v)});
 
 // drag-to-compare: one side-by-side file drawn twice, so the halves can never drift apart
@@ -391,9 +391,9 @@ const pre=new IntersectionObserver(([e])=>{if(e.isIntersecting){pre.disconnect()
 const T=91.9,av=$('#av'),col={left:'--left',right:'--right'};
 $('#lanes').innerHTML=['left','right'].map(a=>`<div class="lane"><b>${a==='left'?'Left arm':'Right arm'}</b>${SEG[a].map(s=>`<button ${s.k==='wait'?'class="wait" tabindex="-1"':''} data-a="${s.a}" data-b="${s.b}" title="${s.n?'Graph steps: '+s.n:s.t}" style="left:${s.a/T*100}%;width:calc(${(s.b-s.a)/T*100}% - 2px);--c:var(${s.k==='team'?'--team':s.k==='wait'?'--wait':col[a]})">${s.t}</button>`).join('')}</div>`).join('')+`<div class="axis">${[0,20,40,60,80,92].map(t=>`<span style="left:${t/92*100}%">${t} s</span>`).join('')}</div><i id="head"></i>`;
 const bs=$$('#lanes button'),box=$('.lanes'),hd=$('#head');
-bs.forEach(b=>b.onclick=()=>{if(!b.classList.contains('wait')){av.currentTime=b.dataset.a/3+.05;tick()}});
+bs.forEach(b=>b.onclick=()=>{if(!b.classList.contains('wait')){av.currentTime=Number(b.dataset.a)+.05;tick()}});
 const gn=$$('#graph .nd');gn.forEach(g=>g.style.setProperty('--c',/^(pick|check)_[CD]$/.test(g.dataset.n)?'var(--team)':/_(A|C|D)(_|$)/.test(g.dataset.n)?'var(--left)':'var(--right)'));
-function tick(){const t=av.currentTime*3;gn.forEach(g=>{const k=ND[g.dataset.n];g.classList.toggle('on',!!k&&t>=k[0]&&t<k[1])});const w=$('#lanes').clientWidth,x=78+(w-78)*Math.min(t/T,1);hd.style.left=x+'px';bs.forEach(b=>b.classList.toggle('on',t>=b.dataset.a&&t<b.dataset.b));
+function tick(){const t=av.currentTime;gn.forEach(g=>{const k=ND[g.dataset.n];g.classList.toggle('on',!!k&&t>=k[0]&&t<k[1])});const w=$('#lanes').clientWidth,x=78+(w-78)*Math.min(t/T,1);hd.style.left=x+'px';bs.forEach(b=>b.classList.toggle('on',t>=b.dataset.a&&t<b.dataset.b));
   if(box.scrollWidth>box.clientWidth+4&&!av.paused)box.scrollLeft=x-box.clientWidth/2}
 let last=0;const run=n=>{if(n-last>60){last=n;if(!av.paused)tick()}requestAnimationFrame(run)};requestAnimationFrame(run);av.addEventListener('seeked',tick);tick();
 
