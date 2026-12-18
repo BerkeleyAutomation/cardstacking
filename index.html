@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Look: the Flip Anything project page (bands, centred titles, dot navigation). Light only, like that page. */
-:root{--bg:#f5f9ff;--band:#ecf3fd;--card:#fff;--line:#dbe7f6;--text:#15233b;--dim:#44566f;--faint:#62758f;--accent:#2563eb;--grad:linear-gradient(120deg,#2563eb,#0e8f9f);
+:root{--navy:#01083e;--bg:#f5f9ff;--band:#ecf3fd;--card:#fff;--line:#dbe7f6;--text:#15233b;--dim:#44566f;--faint:#62758f;--accent:#2563eb;--grad:linear-gradient(120deg,#2563eb,#0e8f9f);
 --left:#2563eb;--right:#ea580c;--team:#7c3aed;--wait:#c9d5e6;--r:14px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -37,15 +37,20 @@ h3{font-size:1.15rem;font-weight:700}
 /* Cover the smaller 20X label already in the ten-build recording. */
 .frame[data-speed="20×"]::after{background:#fff;min-width:8%;min-height:8%}
 
-.hero{text-align:center;padding-block:44px 40px}
-h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800}
+.hero{text-align:center;padding-block:30px 40px}
+.hero time{display:block;color:var(--dim);font-size:.95rem;font-weight:500;margin-bottom:8px}
+.hero .btn.main{background:var(--navy);border-color:var(--navy)}
+.hero .cap{font-size:1rem;text-wrap:balance}
+.hero .cap span{display:block}
+.hero .cap b{color:var(--navy);white-space:nowrap}
+h1{color:var(--navy);font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800}
 .auth{margin-top:14px;font-size:1.06rem}.aff{color:var(--dim)}.logo{display:inline-block;margin-top:14px}.logo img{display:block;width:132px;height:auto}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0 28px}
 .btn{font:600 .95rem Inter,sans-serif;padding:10px 20px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
 .btn:hover{border-color:var(--accent);text-decoration:none}.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .tldr{font-size:1.14rem;line-height:1.7;max-width:74ch;margin:auto;text-align:center}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-block:48px;text-align:center}
 .facts b{display:block;font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;line-height:1.1}
 .facts span{color:var(--dim);font-size:.93rem}
 
@@ -151,23 +156,21 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
 <nav aria-label="Sections"><a href="#pipeline">Pipeline</a><a href="#real2sim">Real2Sim</a><a href="#learning">Self-learning</a><a href="#arms">Two arms</a><a href="#sim2real">Sim2Real</a><a href="#bart">BART</a></nav>
 
 <header class="hero" id="top"><div class="wrap wide">
-  <h1><span class="gt">Card Stacking</span> with Agentic Real2Sim2Real</h1>
+  <time datetime="2026-12-18">18 Dec 2026</time>
+  <h1>Card Stacking with Agentic Real2Sim2Real</h1>
   <p class="auth"><a href="https://uksangyoo.github.io/">Uksang Yoo</a>, <a href="https://github.com/akourakin">Anton Kourakin</a>, <a href="https://ehehee.github.io/">Shuangyu Xie</a>, <a href="https://keplerc.github.io/">Kaiyuan Chen</a>, <a href="https://goldberg.berkeley.edu/">Ken Goldberg</a></p>
   <p class="aff">University of California, Berkeley</p>
   <a class="logo" href="https://autolab.berkeley.edu/"><img src="media/autolab.svg" width="295" height="90" alt="AUTOLab"></a>
-  <div class="btns"><a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART toolkit</a><a class="btn" href="#sim2real">Ten builds in a row</a></div>
+  <div class="btns"><a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART toolkit</a><a class="btn" href="#sim2real">10 Five-Card Builds</a></div>
   <figure><div class="frame" data-speed="4×"><video data-v="hero" aria-label="Two robot arms build a five-card structure at four times real speed"></video></div>
-  <figcaption class="cap">The real robot stacks five cards in 92 seconds.</figcaption></figure>
+  <figcaption class="cap">
+    <span>Across 10 builds, the robot stacked <b>48 of 50 cards (96%)</b>.</span>
+    <span>This build averaged <b>18.4 seconds per card</b>, equivalent to about <b>196 cards per hour</b> without resets.</span>
+  </figcaption></figure>
 </div></header>
 
 <section class="band"><div class="wrap">
   <p class="tldr">We present <b>bimanual card stacking</b>, a task proposed by <a href="https://goldberg.berkeley.edu/"><b>Prof. Ken Goldberg</b></a>. Starting from a <b>single human demonstration video</b>, coding agents used <a href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit"><b>BART</b></a>, the Berkeley Agentic Robotics Toolkit, to <b>reconstruct the workspace in simulation</b>, develop and validate <b>executable control code</b>, and <b>deploy it on the physical robots</b>.</p>
-  <div class="facts">
-    <div><b class="gt">92 s</b><span>for a five-card build</span></div>
-    <div><b class="gt">48/50</b><span>cards stacked in the real world (96%)</span></div>
-    <div><b class="gt">296</b><span>practice builds in simulation</span></div>
-    <div><b class="gt">8× faster</b><span>after bimanual optimization</span></div>
-  </div>
 </div></section>
 
 <section id="pipeline"><div class="wrap wide">
@@ -325,20 +328,20 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
     <div><div class="frame" data-speed="2×"><video data-v="clip_hand" aria-label="The right arm hands card D to the left arm"></video></div><h3>Handover</h3><p>The right arm picks D and passes it to the left arm, which can reach its spot.</p></div>
     <div><div class="frame" data-speed="2×"><video data-v="clip_lean" aria-label="The left arm holds card A while the right arm leans card B on it"></video></div><h3>Support</h3><p>The left arm holds A upright until B is leaning on it.</p></div>
   </div>
-  <div class="speed"><h3>From 12 minutes to 92 seconds</h3>
+  <div class="speed"><h3>From 2.5 minutes per card to 18 seconds per card.</h3>
     <div class="sb"><span>Graph plans and checks every step</span><div style="--w:1">733 s</div></div>
     <div class="sb"><span>Replay its motions without pauses</span><div style="--w:.16">117 s</div></div>
     <div class="sb"><span>Arms work in parallel</span><div style="--w:.141">103 s</div></div>
     <div class="sb best"><span>Pick B and D earlier</span><div style="--w:.1255">92 s</div></div>
-    <p class="cap">Real robot. The first bar is the average of the six graph runs that got all five cards down. The arms now fit 119 s of motion into 92 s.</p></div>
+    <p class="cap">Each bar shows the time for a five-card build on the real robot. The first averages six successful graph runs. The arms now fit 119 s of motion into 92 s.</p></div>
 </div></section>
 
 <section id="sim2real"><div class="wrap wide">
   <h2>Sim2Real: the same build on the real bench</h2>
-  <p class="lead">The build in simulation and on the robot, then ten real builds in a row.</p>
+  <p class="lead">Compare the simulation with the real robot, then watch 10 consecutive five-card builds.</p>
   <div class="two">
     <figure><div class="frame cmp" data-speed="4×" data-cmp="sim_real" data-a="Simulation" data-b="Real"></div><figcaption class="cap"><b>Drag to compare.</b> Two runs lined up step by step.</figcaption></figure>
-    <figure><div class="frame" data-speed="20×"><video data-v="ten_builds" aria-label="Ten real builds in a row with a running count of stacked cards"></video></div><figcaption class="cap"><b>Ten builds in 21 minutes.</b> 48 of 50 cards stacked. Nine builds finished; the last one fell on the fourth card. A person reset the cards between builds.</figcaption></figure>
+    <figure><div class="frame" data-speed="20×"><video data-v="ten_builds" aria-label="10 five-card builds on the real robot with a running count of stacked cards"></video></div><figcaption class="cap"><b>10 Five-Card Builds.</b> The robot stacked 48 of 50 cards in 21 minutes. Nine builds succeeded. The last collapsed on the fourth card. A person reset the cards between builds.</figcaption></figure>
   </div>
 </div></section>
 
@@ -369,6 +372,12 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   booktitle = {Conference on Robot Learning (CoRL)}, year = {2026}, url = {https://arxiv.org/abs/2607.05369}
 }</pre></details>
 </div></section>
+<div class="wrap facts" role="region" aria-label="Summary statistics">
+    <div><b class="gt">92 s</b><span>for a five-card build</span></div>
+    <div><b class="gt">48/50</b><span>cards stacked in the real world (96%)</span></div>
+    <div><b class="gt">296</b><span>practice builds in simulation</span></div>
+    <div><b class="gt">8× faster</b><span>after bimanual optimization</span></div>
+  </div>
 <footer>Berkeley AUTOLab, University of California, Berkeley</footer>
 
 <script>
