@@ -45,6 +45,7 @@ h3{font-size:1.15rem;font-weight:700}
 .hero .cap b{color:var(--navy);white-space:nowrap}
 h1{color:var(--navy);font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800}
 .auth{margin-top:14px;font-size:1.06rem}.aff{color:var(--dim)}.logo{display:inline-block;margin-top:14px}.logo img{display:block;width:132px;height:auto}
+#real-cards-video{scroll-margin-top:clamp(24px,16vh,150px)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0 28px}
 .btn{font:600 .95rem Inter,sans-serif;padding:10px 20px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
 .btn:hover{border-color:var(--accent);text-decoration:none}.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -161,7 +162,11 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <p class="auth"><a href="https://uksangyoo.github.io/">Uksang Yoo</a>, <a href="https://github.com/akourakin">Anton Kourakin</a>, <a href="https://ehehee.github.io/">Shuangyu Xie</a>, <a href="https://keplerc.github.io/">Kaiyuan Chen</a>, <a href="https://goldberg.berkeley.edu/">Ken Goldberg</a></p>
   <p class="aff">University of California, Berkeley</p>
   <a class="logo" href="https://autolab.berkeley.edu/"><img src="media/autolab.svg" width="295" height="90" alt="AUTOLab"></a>
-  <div class="btns"><a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART toolkit</a><a class="btn" href="#sim2real">10 Five-Card Builds</a></div>
+  <div class="btns">
+    <a class="btn main" href="https://berkeleyautomation.github.io/agentic-robotics/">Agentic Robotics</a>
+    <a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART</a>
+    <a class="btn" href="#real-cards-video">Stacking 50 Real Cards Video</a>
+  </div>
   <figure><div class="frame" data-speed="4×"><video data-v="hero" aria-label="Two robot arms build a five-card structure at four times real speed"></video></div>
   <figcaption class="cap">
     <span>Across 10 builds, the robot stacked <b>48 of 50 cards (96%)</b>.</span>
@@ -341,7 +346,7 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <p class="lead">Compare the simulation with the real robot, then watch 10 consecutive five-card builds.</p>
   <div class="two">
     <figure><div class="frame cmp" data-speed="4×" data-cmp="sim_real" data-a="Simulation" data-b="Real"></div><figcaption class="cap"><b>Drag to compare.</b> Two runs lined up step by step.</figcaption></figure>
-    <figure><div class="frame" data-speed="20×"><video data-v="ten_builds" aria-label="10 five-card builds on the real robot with a running count of stacked cards"></video></div><figcaption class="cap"><b>10 Five-Card Builds.</b> The robot stacked 48 of 50 cards in 21 minutes. Nine builds succeeded. The last collapsed on the fourth card. A person reset the cards between builds.</figcaption></figure>
+    <figure id="real-cards-video"><div class="frame" data-speed="20×"><video data-v="ten_builds" aria-label="10 five-card builds on the real robot with a running count of stacked cards"></video></div><figcaption class="cap"><b>10 Five-Card Builds.</b> The robot stacked 48 of 50 cards in 21 minutes. Nine builds succeeded. The last collapsed on the fourth card. A person reset the cards between builds.</figcaption></figure>
   </div>
 </div></section>
 
