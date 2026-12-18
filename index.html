@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Card Stacking</title>
+<meta name="claude:search" content="Project page for two robot arms that build a standing five-card structure. It shows four stages: a human video, a simulated twin, self-learning in simulation and the real robot. Videos, drag-to-compare sliders, a learning curve with clickable batches, and a timeline of what each arm does. A research project page in light blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Look: the Flip Anything project page (bands, centred titles, dot navigation). Light only, like that page. */
+:root{--bg:#f5f9ff;--band:#ecf3fd;--card:#fff;--line:#dbe7f6;--text:#15233b;--dim:#44566f;--faint:#62758f;--accent:#2563eb;--grad:linear-gradient(120deg,#2563eb,#0e8f9f);
+--left:#2563eb;--right:#ea580c;--team:#7c3aed;--wait:#c9d5e6;--r:14px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+video,img,canvas{display:block;width:100%;height:auto}
+.wrap{max-width:1120px;margin:auto;padding-inline:24px}.wide{max-width:1280px}
+section{padding-block:76px}.band{background:var(--band);border-block:1px solid #e3ecf9}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;text-align:center}
+.lead{text-align:center;color:var(--dim);max-width:62ch;margin:10px auto 34px;font-size:1.06rem}
+h3{font-size:1.15rem;font-weight:700}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cap{color:var(--dim);font-size:.93rem;margin-top:12px}.cap b{color:var(--text)}
+.chip{display:inline-block;font-size:.82rem;font-weight:600;border-radius:99px;padding:3px 11px;background:#e6eefc;color:#1d4fc4;white-space:nowrap}
+.chip.tool{background:#def3f4;color:#0b6b74}
+
+.hero{text-align:center;padding-block:44px 40px}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800}
+.auth{margin-top:14px;font-size:1.06rem}.aff{color:var(--dim)}.logo{display:inline-block;margin-top:14px}.logo img{display:block;width:132px;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0 28px}
+.btn{font:600 .95rem Inter,sans-serif;padding:10px 20px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+.btn:hover{border-color:var(--accent);text-decoration:none}.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.tldr{font-size:1.14rem;line-height:1.7;max-width:74ch;margin:auto;text-align:center}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;text-align:center}
+.facts b{display:block;font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;line-height:1.1}
+.facts span{color:var(--dim);font-size:.93rem}
+
+.steps{--g:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--g)}
+.step{container-type:inline-size;position:relative;display:flex;flex-direction:column}
+.step .frame video{aspect-ratio:4/3;object-fit:cover}
+.step h3{margin:14px 0 8px}
+.step .chips{display:flex;flex-wrap:wrap;gap:6px}
+.step .t{margin-top:12px;font-size:1.7rem;font-weight:800;line-height:1.1}
+.step .t small{display:block;font-size:.88rem;font-weight:500;color:var(--dim);margin-top:4px;line-height:1.4}
+.step+.step::before{content:"";position:absolute;left:calc(var(--g)/-2 - 10px);top:calc(37.5cqw - 6px);box-sizing:border-box;width:12px;height:12px;border:solid var(--accent);border-width:3px 3px 0 0;transform:rotate(45deg);z-index:1}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cmp{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cmp canvas{aspect-ratio:16/9;background:#dfe7f2}
+.cmp video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.cmp input:focus-visible~.knob{outline:3px solid var(--accent)}
+.bar{position:absolute;top:0;bottom:0;width:3px;background:#fff;margin-left:-1.5px;box-shadow:0 0 6px #0005;pointer-events:none}
+.knob{position:absolute;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0004;pointer-events:none;display:grid;place-items:center;color:var(--accent);font-weight:800}
+.tag{position:absolute;top:12px;font-size:.86rem;font-weight:700;background:#0b1220b8;color:#fff;padding:4px 12px;border-radius:99px;pointer-events:none}
+
+.learn{display:grid;grid-template-columns:1fr 1.14fr;gap:22px;align-items:stretch}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column}
+.pane h3{font-size:1.02rem}
+#plot{width:100%;height:380px;flex:1 0 290px;margin-top:8px;overflow:visible}
+#plot text{font:13px Inter,sans-serif;fill:var(--dim)}#plot .n{fill:var(--text);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+#plot{cursor:pointer}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.ctl .btn{padding:8px 16px}
+.learn>.pane:nth-child(2){justify-content:space-between}.ctl p{color:var(--dim);font-size:.93rem}
+.wall{position:relative;margin-top:12px}
+.wall .g{position:absolute;inset:0;display:grid;grid-template:1fr 1fr/repeat(4,1fr)}
+.wall .g span{margin:6px;place-self:start;font-size:.84rem;font-weight:700;border-radius:99px;padding:1px 9px;background:#fffffff0;color:var(--text);font-variant-numeric:tabular-nums}
+.wall .g .ok{background:#0b7a5c;color:#fff}
+.big{font-size:2rem;font-weight:800;line-height:1.1;margin-top:14px;font-variant-numeric:tabular-nums}.big small{font-size:.95rem;font-weight:500;color:var(--dim)}
+.grow{margin-top:24px}.grow .pane{justify-content:center;gap:10px}.grow .nodes i{font-size:.95rem;padding:8px 14px}
+.row{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;margin-top:14px}
+.row p{font-size:.93rem;color:var(--dim)}.row p b{display:block;color:var(--text);font-size:1.02rem}
+.nodes{overflow:hidden;display:flex;flex-wrap:wrap;gap:7px 20px}
+.nodes i{position:relative;font-style:normal;font-size:.9rem;font-weight:600;padding:6px 13px;border-radius:9px;background:#e8eef7;color:var(--text)}
+.nodes i.new{background:var(--accent);color:#fff}
+.nodes i+i::before{content:"";position:absolute;left:-17px;top:50%;width:13px;height:2px;background:#9db1cb}
+
+.arms{max-width:900px;margin:auto}
+.arms video{aspect-ratio:16/9}
+.lanes{overflow-x:auto;margin-top:14px}.lanes>div{min-width:820px;position:relative;padding:2px 0}
+.lane{position:relative;height:44px;margin-bottom:6px;margin-left:78px}
+.lane>b{position:absolute;left:-78px;top:11px;font-size:.88rem}
+.lane button{position:absolute;top:0;bottom:0;border:0;border-radius:7px;background:color-mix(in srgb,var(--c) 20%,#fff);color:var(--text);font:600 13px/1.1 Inter,sans-serif;padding:0 3px;cursor:pointer;overflow:hidden}
+.lane button.on{background:var(--c);color:#fff}
+.lane .wait,.lane .wait.on{--c:var(--wait);color:#33455e;cursor:default}
+.gbox{overflow-x:auto;margin-top:18px;padding:14px}#graph{display:block;width:100%;min-width:1080px;height:auto}
+#graph text{font-family:Inter,sans-serif}#graph .rowl{font-size:17px;font-weight:700}#graph .enote{font-size:14px;font-style:italic;text-anchor:middle}
+#graph .nd rect{fill:#fff;stroke:#8fa6c4;stroke-width:1.6}#graph .bt{font-size:14.5px;font-weight:600;text-anchor:middle;fill:var(--text)}
+#graph .nd.on rect{fill:var(--c);stroke:var(--c)}#graph .nd.on .bt{fill:#fff}
+#head{position:absolute;top:0;bottom:20px;width:2px;background:var(--text);pointer-events:none}
+.axis{position:relative;height:18px;margin-left:78px;font-size:13px;color:var(--faint)}.axis span{position:absolute;transform:translateX(-50%)}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.key{display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:center;font-size:.92rem;color:var(--dim);margin-top:12px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.three h3{margin:12px 0 4px}.three p{color:var(--dim);font-size:.95rem}
+.speed{max-width:860px;margin:46px auto 0}
+.speed h3{text-align:center;margin-bottom:18px;font-size:1.3rem}
+.sb{display:grid;grid-template-columns:minmax(0,290px) 1fr;gap:16px;align-items:center;margin-bottom:10px;font-size:.95rem}
+.sb div{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;white-space:nowrap}
+.sb div::before{content:"";height:26px;width:calc(var(--w)*(100% - 84px));border-radius:0 4px 4px 0;background:#a9c1ea}.sb.best div::before{background:var(--accent)}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tools .pane{gap:8px}.tools p{color:var(--dim);font-size:.96rem;flex:1}
+pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;overflow-x:auto;font:13px/1.65 ui-monospace,Menlo,monospace;color:var(--dim)}
+details{margin-top:26px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+footer{text-align:center;color:var(--faint);padding:34px 24px;font-size:.92rem;border-top:1px solid var(--line)}
+nav{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:9;display:none}
+nav a{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:.84rem;font-weight:500;color:var(--faint)}nav a::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-color:var(--accent)}
+@media(min-width:1560px){nav{display:block}}
+@media(max-width:860px){.steps{--g:36px;grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3)::before{display:none}.two,.learn{grid-template-columns:1fr}.tools{grid-template-columns:1fr}#plot{flex:none;height:340px}}
+@media(max-width:600px){section{padding-block:52px}.wrap{padding-inline:16px}.facts{grid-template-columns:1fr 1fr;gap:24px 14px}.three{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}.sb{grid-template-columns:1fr;gap:4px}.step .t{font-size:1.4rem}.step .chip{font-size:.8rem;padding:3px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a href="#pipeline">Pipeline</a><a href="#real2sim">Real2Sim</a><a href="#learning">Self-learning</a><a href="#arms">Two arms</a><a href="#sim2real">Sim2Real</a><a href="#bart">BART</a></nav>
+
+<header class="hero" id="top"><div class="wrap wide">
+  <h1><span class="gt">Card Stacking</span> with Agentic Real2Sim2Real</h1>
+  <p class="auth"><a href="https://uksangyoo.github.io/">Uksang Yoo</a>, <a href="https://github.com/akourakin">Anton Kourakin</a>, <a href="https://ehehee.github.io/">Shuangyu Xie</a>, <a href="https://keplerc.github.io/">Kaiyuan Chen</a>, <a href="https://goldberg.berkeley.edu/">Ken Goldberg</a></p>
+  <p class="aff">University of California, Berkeley</p>
+  <a class="logo" href="https://autolab.berkeley.edu/"><img src="media/autolab.svg" width="295" height="90" alt="AUTOLab"></a>
+  <div class="btns"><a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART toolkit</a><a class="btn" href="https://github.com/BerkeleyAutomation/cardstacking">Code</a><a class="btn" href="#sim2real">Ten builds in a row</a></div>
+  <figure><div class="frame"><video data-v="hero" aria-label="Two robot arms build a five-card structure, four times real speed"></video></div>
+  <figcaption class="cap">One build on the real robot: five cards in 92 seconds, shown at 4×.</figcaption></figure>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <p class="tldr">We present <b>bimanual card stacking</b>, a task proposed by <a href="https://goldberg.berkeley.edu/"><b>Prof. Ken Goldberg</b></a>. Starting from a <b>single human demonstration video</b>, coding agents used <a href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit"><b>BART</b></a>, the Berkeley Agentic Robotics Toolkit, to <b>reconstruct the workspace in simulation</b>, develop and validate <b>executable control code</b>, and <b>deploy it on the physical robots</b>.</p>
+  <div class="facts">
+    <div><b class="gt">92 s</b><span>for a five-card build</span></div>
+    <div><b class="gt">48/50</b><span>cards stacked in the real world (96%)</span></div>
+    <div><b class="gt">296</b><span>practice builds in simulation</span></div>
+    <div><b class="gt">8× faster</b><span>after bimanual optimization</span></div>
+  </div>
+</div></section>
+
+<section id="pipeline"><div class="wrap wide">
+  <h2>From a human video to deployable code</h2>
+  <p class="lead">Four stages, and the model behind each one.</p>
+  <div class="steps">
+    <div class="step"><div class="frame"><video data-v="p1" aria-label="A person stacks five cards by hand"></video></div><h3>Human video</h3><div class="chips"><span class="chip tool">Phone camera</span></div><p class="t">32 s<small>one demonstration</small></p></div>
+    <div class="step"><div class="frame"><video data-v="p2" aria-label="The simulated scene appears piece by piece"></video></div><h3>Real2Sim</h3><div class="chips"><span class="chip tool">RoboSimStudio</span><span class="chip">GPT-6 Astra</span></div><p class="t">~1.5 h<small>to rebuild the scene from the video</small></p></div>
+    <div class="step"><div class="frame"><video data-v="wall_last" aria-label="Eight simulated builds side by side"></video></div><h3>Self-learning in sim</h3><div class="chips"><span class="chip tool">Graph-as-Policy</span><span class="chip">Claude Opus 5.5</span></div><p class="t">~32 h<small>37 batches of 8 builds</small></p></div>
+    <div class="step"><div class="frame"><video data-v="p4" aria-label="The real arms lean the last card"></video></div><h3>Sim2Real</h3><div class="chips"><span class="chip tool">Graph-as-Policy</span><span class="chip">Claude Opus 5.5</span><span class="chip">GPT-6 Astra</span></div><p class="t">92 s<small>per five-card build on the real arms</small></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="real2sim"><div class="wrap wide">
+  <h2>Real2Sim: the agent rebuilds the bench</h2>
+  <p class="lead">GPT-6 Astra writes the scene in RoboSimStudio: table, mat, holder, cards and both arms, each a physical object.</p>
+  <div class="two">
+    <figure><div class="frame"><video data-v="rss_build" aria-label="RoboSimStudio: the scene grows from an empty table to the full bench"></video></div><figcaption class="cap"><b>From an empty scene to the full bench.</b> Replay of the build steps in RoboSimStudio. The practice runs below use an earlier twin of the same bench.</figcaption></figure>
+    <figure><div class="frame cmp" data-cmp="human_sim" data-a="Human" data-b="Simulation"></div><figcaption class="cap"><b>Drag to compare.</b> The human video and the simulated cards following the same steps, at 2×.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="learning"><div class="wrap wide">
+  <h2>Self-learning: from 1 card to full builds</h2>
+  <p class="lead">Claude Opus 5.5 edits the policy, runs eight builds in simulation, reads what fell, and tries again.</p>
+  <div class="learn">
+    <div class="pane"><h3>Average cards stacked in the best 5 builds</h3><svg id="plot" role="img" aria-label="Average cards stacked in the five highest-scoring builds per batch, from 1.4 to 5.0 over 32 hours. The last batch averaged 3.9 across all eight builds."></svg>
+      <div class="ctl"><button class="btn main" id="play">Play</button><button class="btn" id="prev" aria-label="Previous batch">‹</button><button class="btn" id="next" aria-label="Next batch">›</button><p>Each dot averages the five highest scores in a batch. The line averages the last four dots. Pick a dot to see all eight builds.</p></div></div>
+    <div class="pane"><h3 id="bt"></h3><p class="big" id="bm" aria-live="polite"></p><div class="wall"><img id="bi" alt=""><div class="g" id="bg"></div></div><p class="cap">How each of the eight simulated builds ended, with cards at their goal. Every build gets a different arm error, sized to what we measured on the real robot.</p></div>
+  </div>
+  <div class="learn grow">
+    <figure><div class="frame"><video data-v="trials" aria-label="Simulated trials with dropped cards and collisions, ending in full builds"></video></div><figcaption class="cap"><b>What failure looks like.</b> 25 simulated trials at 50×, most with a mistake added on purpose, ending in full builds.</figcaption></figure>
+    <div class="pane"><h3>Real failures shaped the graph</h3>
+      <div class="row"><p><b>First graph</b>26 steps</p><div class="nodes"><i>Pick</i><i>Carry</i><i>Place</i></div></div>
+      <div class="row"><p><b>Final graph</b>51 steps</p><div class="nodes"><i>Pick</i><i class="new">Check grip</i><i class="new">Regrasp</i><i>Carry</i><i class="new">Lower</i><i class="new">Drop</i><i class="new">Lean</i><i class="new">Withdraw</i></div></div>
+      <p class="cap">Steps for one card. The agent added the blue ones after the first real runs showed where cards fall. Practice then tuned how each step moves.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="arms"><div class="wrap wide">
+  <h2>Two arms, one graph, working in parallel</h2>
+  <p class="lead">Each graph step belongs to one arm, or to both. Steps that don't depend on each other run at the same time, and the arms meet only when a card needs two hands.</p>
+  <div class="arms"><div class="frame"><video data-v="arms3x" id="av" aria-label="The real build at three times speed, each gripper labelled with its current step"></video></div>
+    <div class="lanes" tabindex="0" role="region" aria-label="What each arm does over the 92 seconds"><div id="lanes"></div></div>
+    <div class="key"><span><i style="background:var(--left)"></i>Left arm on its own</span><span><i style="background:var(--right)"></i>Right arm on its own</span><span><i style="background:var(--team)"></i>Both arms together</span><span><i style="background:var(--wait)"></i>Waiting or finished</span></div>
+    <p class="cap" style="text-align:center">Real robot at 3×. Click a step to jump to it.</p></div>
+  <div class="frame gbox" tabindex="0" role="region" aria-label="Policy graph"><svg viewBox="8 84 1864 384" id="graph" role="img" aria-label="Policy graph with one lane per arm. Steps for both arms sit between the lanes. Dashed links show where one arm waits for the other."><defs><marker id="ah-left" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ah-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker><marker id="ah-both" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ah-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#62758f"/></marker></defs><rect x="12" y="88" width="1856" height="54" rx="10" fill="#eef2fd"/><text class="rowl" x="24" y="120.0" fill="#2563eb">Left arm</text>
+<rect x="12" y="146" width="1856" height="54" rx="10" fill="#f4effb"/><text class="rowl" x="24" y="178.0" fill="#7c3aed">Both arms</text>
+<rect x="12" y="204" width="1856" height="54" rx="10" fill="#fff0e6"/><text class="rowl" x="24" y="236.0" fill="#ea580c">Right arm</text>
+<rect x="12" y="294" width="1856" height="54" rx="10" fill="#eef2fd"/><text class="rowl" x="24" y="326.0" fill="#2563eb">Left arm</text>
+<rect x="12" y="352" width="1856" height="54" rx="10" fill="#f4effb"/><text class="rowl" x="24" y="384.0" fill="#7c3aed">Both arms</text>
+<rect x="12" y="410" width="1856" height="54" rx="10" fill="#fff0e6"/><text class="rowl" x="24" y="442.0" fill="#ea580c">Right arm</text>
+<path d="M225.375,170.0 C251.375,170.0 212.375,112.0 238.375,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M333.75,112.0 L346.75,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M442.125,112.0 L455.125,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M550.5,112.0 L563.5,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M658.875,112.0 L671.875,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M767.25,112.0 L997.0,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<text class="enote" x="882.125" y="107.0" fill="#2563eb">holds A up</text>
+<path d="M1092.375,112.0 C1118.375,112.0 1079.375,170.0 1105.375,170.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M1200.75,170.0 L1213.75,170.0" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-both)"/>
+<path d="M1309.125,170.0 C1335.125,170.0 1296.125,112.0 1322.125,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M1417.5,112.0 L1430.5,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M1525.875,112.0 L1538.875,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M1634.25,112.0 L1647.25,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M1742.625,112.0 L1755.625,112.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M1851.0,112.0 H1862 V278.0 H123 V376.0 H130.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M225.375,376.0 L238.375,376.0" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-both)"/>
+<path d="M333.75,376.0 C359.75,376.0 320.75,318.0 346.75,318.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M442.125,318.0 L455.125,318.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M550.5,318.0 L563.5,318.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M658.875,318.0 L671.875,318.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M767.25,318.0 L780.25,318.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M875.625,318.0 C901.625,318.0 1296.125,376.0 1322.125,376.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-left)"/>
+<path d="M225.375,170.0 C251.375,170.0 212.375,228.0 238.375,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M333.75,228.0 L346.75,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M442.125,228.0 L455.125,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M550.5,228.0 L563.5,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M658.875,228.0 L671.875,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M767.25,228.0 L780.25,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M875.625,228.0 L888.625,228.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M984.0,228.0 C1010.0,228.0 1079.375,170.0 1105.375,170.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M1309.125,170.0 H1855 V285.0 H116 V376.0 H130.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M333.75,376.0 C359.75,376.0 320.75,434.0 346.75,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M442.125,434.0 L455.125,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M550.5,434.0 L563.5,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M658.875,434.0 L888.625,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<text class="enote" x="773.75" y="429.0" fill="#ea580c">holds E · waits for D</text>
+<path d="M984.0,434.0 L997.0,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M1092.375,434.0 L1105.375,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M1200.75,434.0 L1213.75,434.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M1309.125,434.0 C1335.125,434.0 1296.125,376.0 1322.125,376.0" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-right)"/>
+<path d="M1417.5,376.0 L1430.5,376.0" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#ah-both)"/>
+<path d="M984.0,228.0 C1010.0,228.0 971.0,112.0 997.0,112.0" fill="none" stroke="#62758f" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#ah-sync)"/>
+<path d="M875.625,318.0 C901.625,318.0 862.625,434.0 888.625,434.0" fill="none" stroke="#62758f" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#ah-sync)"/>
+<g class="nd" data-n="locate_holder"><rect x="132.0" y="150" width="93.375" height="40" rx="9"/><text class="bt" x="178.6875" y="175">Find holder</text></g>
+<g class="nd" data-n="pick_A"><rect x="240.375" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="287.0625" y="117">Pick A</text></g>
+<g class="nd" data-n="check_A"><rect x="348.75" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="395.4375" y="117">Check A</text></g>
+<g class="nd" data-n="present_A"><rect x="457.125" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="503.8125" y="117">Present A</text></g>
+<g class="nd" data-n="lower_A"><rect x="565.5" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="612.1875" y="117">Lower A</text></g>
+<g class="nd" data-n="drop_A"><rect x="673.875" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="720.5625" y="117">Drop A</text></g>
+<g class="nd" data-n="release_A_after"><rect x="999.0" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="1045.6875" y="117">Let go of A</text></g>
+<g class="nd" data-n="pick_C"><rect x="1107.375" y="150" width="93.375" height="40" rx="9"/><text class="bt" x="1154.0625" y="175">Pick C</text></g>
+<g class="nd" data-n="check_C"><rect x="1215.75" y="150" width="93.375" height="40" rx="9"/><text class="bt" x="1262.4375" y="175">Check C</text></g>
+<g class="nd" data-n="present_C"><rect x="1324.125" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="1370.8125" y="117">Present C</text></g>
+<g class="nd" data-n="lower_C"><rect x="1432.5" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="1479.1875" y="117">Lower C</text></g>
+<g class="nd" data-n="drop_C"><rect x="1540.875" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="1587.5625" y="117">Drop C</text></g>
+<g class="nd" data-n="lean_C"><rect x="1649.25" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="1695.9375" y="117">Lean C</text></g>
+<g class="nd" data-n="withdraw_C"><rect x="1757.625" y="92" width="93.375" height="40" rx="9"/><text class="bt" x="1804.3125" y="117">Withdraw C</text></g>
+<g class="nd" data-n="pick_D"><rect x="132.0" y="356" width="93.375" height="40" rx="9"/><text class="bt" x="178.6875" y="381">Pick D</text></g>
+<g class="nd" data-n="check_D"><rect x="240.375" y="356" width="93.375" height="40" rx="9"/><text class="bt" x="287.0625" y="381">Check D</text></g>
+<g class="nd" data-n="present_D"><rect x="348.75" y="298" width="93.375" height="40" rx="9"/><text class="bt" x="395.4375" y="323">Present D</text></g>
+<g class="nd" data-n="lower_D"><rect x="457.125" y="298" width="93.375" height="40" rx="9"/><text class="bt" x="503.8125" y="323">Lower D</text></g>
+<g class="nd" data-n="drop_D"><rect x="565.5" y="298" width="93.375" height="40" rx="9"/><text class="bt" x="612.1875" y="323">Drop D</text></g>
+<g class="nd" data-n="lean_D"><rect x="673.875" y="298" width="93.375" height="40" rx="9"/><text class="bt" x="720.5625" y="323">Lean D</text></g>
+<g class="nd" data-n="withdraw_D"><rect x="782.25" y="298" width="93.375" height="40" rx="9"/><text class="bt" x="828.9375" y="323">Withdraw D</text></g>
+<g class="nd" data-n="pick_B"><rect x="240.375" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="287.0625" y="233">Pick B</text></g>
+<g class="nd" data-n="check_B"><rect x="348.75" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="395.4375" y="233">Check B</text></g>
+<g class="nd" data-n="present_B"><rect x="457.125" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="503.8125" y="233">Present B</text></g>
+<g class="nd" data-n="lower_B"><rect x="565.5" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="612.1875" y="233">Lower B</text></g>
+<g class="nd" data-n="drop_B"><rect x="673.875" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="720.5625" y="233">Drop B</text></g>
+<g class="nd" data-n="lean_B"><rect x="782.25" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="828.9375" y="233">Lean B</text></g>
+<g class="nd" data-n="withdraw_B_first"><rect x="890.625" y="208" width="93.375" height="40" rx="9"/><text class="bt" x="937.3125" y="233">Withdraw B</text></g>
+<g class="nd" data-n="pick_E"><rect x="348.75" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="395.4375" y="439">Pick E</text></g>
+<g class="nd" data-n="check_E"><rect x="457.125" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="503.8125" y="439">Check E</text></g>
+<g class="nd" data-n="present_E"><rect x="565.5" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="612.1875" y="439">Present E</text></g>
+<g class="nd" data-n="lower_E"><rect x="890.625" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="937.3125" y="439">Lower E</text></g>
+<g class="nd" data-n="drop_E"><rect x="999.0" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="1045.6875" y="439">Drop E</text></g>
+<g class="nd" data-n="lean_E"><rect x="1107.375" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="1154.0625" y="439">Lean E</text></g>
+<g class="nd" data-n="withdraw_E"><rect x="1215.75" y="414" width="93.375" height="40" rx="9"/><text class="bt" x="1262.4375" y="439">Withdraw E</text></g>
+<g class="nd" data-n="verify"><rect x="1324.125" y="356" width="93.375" height="40" rx="9"/><text class="bt" x="1370.8125" y="381">Verify five</text></g>
+<g class="nd" data-n="done"><rect x="1432.5" y="356" width="93.375" height="40" rx="9"/><text class="bt" x="1479.1875" y="381">Done</text></g></svg></div>
+  <p class="cap" style="text-align:center"><b>The same build as a policy graph,</b> lit up in time with the video. Dashed links show one arm waiting for the other. Retry steps are left out.</p>
+  <div class="three">
+    <div><div class="frame"><video data-v="clip_solo" aria-label="The left arm places card C while the right arm picks card D"></video></div><h3>Independent</h3><p>The left arm places C while the right arm is already fetching D.</p></div>
+    <div><div class="frame"><video data-v="clip_hand" aria-label="The right arm hands card D to the left arm"></video></div><h3>Handover</h3><p>The right arm picks D and passes it to the left arm, which can reach its spot.</p></div>
+    <div><div class="frame"><video data-v="clip_lean" aria-label="The left arm holds card A while the right arm leans card B on it"></video></div><h3>Support</h3><p>The left arm holds A upright until B is leaning on it.</p></div>
+  </div>
+  <div class="speed"><h3>From 12 minutes to 92 seconds</h3>
+    <div class="sb"><span>Graph plans and checks every step</span><div style="--w:1">733 s</div></div>
+    <div class="sb"><span>Replay its motions without pauses</span><div style="--w:.16">117 s</div></div>
+    <div class="sb"><span>Arms work in parallel</span><div style="--w:.141">103 s</div></div>
+    <div class="sb best"><span>Pick B and D earlier</span><div style="--w:.1255">92 s</div></div>
+    <p class="cap">Real robot. The first bar is the average of the six graph runs that got all five cards down. The arms now fit 119 s of motion into 92 s.</p></div>
+</div></section>
+
+<section id="sim2real"><div class="wrap wide">
+  <h2>Sim2Real: the same build on the real bench</h2>
+  <p class="lead">The build in simulation and on the robot, then ten real builds in a row.</p>
+  <div class="two">
+    <figure><div class="frame cmp" data-cmp="sim_real" data-a="Simulation" data-b="Real"></div><figcaption class="cap"><b>Drag to compare.</b> Two separate runs, lined up step by step, at 4×.</figcaption></figure>
+    <figure><div class="frame"><video data-v="ten_builds" aria-label="Ten real builds in a row with a running count of stacked cards"></video></div><figcaption class="cap"><b>Ten builds in 21 minutes, at 20×.</b> 48 of 50 cards stacked. Nine builds finished; the last one fell on the fourth card. A person reset the cards between builds.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="bart"><div class="wrap">
+  <h2>Built with BART</h2>
+  <p class="lead">Open tools that let coding agents do robotics.</p>
+  <div class="tools">
+    <div class="pane"><h3>RoboSimStudio</h3><p>Turned the human video into a physics simulation, and ran the practice builds.</p><a href="https://robosimstudio.github.io/">Project page</a></div>
+    <div class="pane"><h3>Graph-as-Policy</h3><p>Holds the policy as a graph of steps. The agent edits it in simulation and splits it between two arms on the robot.</p><a href="https://graph-robots.github.io/gap/">Project page</a></div>
+    <div class="pane"><h3>Try your own task</h3><p>Point a coding agent at BART with a video and a goal. It picks the tools and sets them up.</p><a href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit#getting-started">Getting started</a></div>
+  </div>
+  <details><summary>Cite the tools</summary><pre>@misc{robosimstudio2026,
+  title  = {RoboSimStudio: An Interactive Toolkit for Rapid Real2Sim of Robot Manipulation Tasks},
+  author = {Chen, Kaiyuan and Xie, Shuangyu and Yoo, Uksang and Zhu, Xinyue and Magner, Cael and
+            Zhu, Alvin and Kim, Daehwa and Heiden, Eric and Coumans, Erwin and Macklin, Miles and
+            Huang, Spencer and Goldberg, Ken},
+  year   = {2026}, eprint = {2610.18835}, archivePrefix = {arXiv}
+}
+
+@inproceedings{chen2026gap,
+  title     = {GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness for Variational Automation (VA) Tasks},
+  author    = {Chen, Kaiyuan and Xie, Shuangyu and Fu, Letian and Yu, Justin and Pacini, William and
+               Bajamahal, Sandeep and Kim, Hudson and Drake, Jaimyn and Kim, Daehwa and Xue, Haoru and
+               Francis, Jonathan and Juette, Christian and Schaldenbrand, Peter and Seker, Muhammet Yunus and
+               Wickramarachchi, Ruwan and Yoo, Uksang and Wang, Guanzhi and Murali, Adithyavairavan and
+               Sundaralingam, Balakumar and Sastry, S. Shankar and Huang, Spencer and Zhu, Yuke and
+               Fan, Linxi and Goldberg, Ken},
+  booktitle = {Conference on Robot Learning (CoRL)}, year = {2026}, url = {https://arxiv.org/abs/2607.05369}
+}</pre></details>
+</div></section>
+<footer>Berkeley AUTOLab, University of California, Berkeley</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M='media/',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const B=[{"id":"p8b_s40","h":0.8,"m":0.875,"g":[2,1,0,0,2,0,2,0],"s":1},{"id":"c16b","h":2.5,"m":1.25,"g":[2,2,3,0,0,2,1,0],"s":9},{"id":"c16a","h":3.0,"m":1.25,"g":[0,4,0,0,2,2,2,0],"s":1},{"id":"d16b","h":4.2,"m":0.875,"g":[2,0,2,0,0,1,2,0],"s":9},{"id":"d16a","h":4.6,"m":1.625,"g":[2,2,2,0,2,0,2,3],"s":1},{"id":"f16b","h":5.7,"m":1.125,"g":[1,2,1,0,1,1,2,1],"s":9},{"id":"f16a","h":6.0,"m":1.125,"g":[2,0,0,2,0,1,4,0],"s":1},{"id":"g16a","h":7.7,"m":0.25,"g":[0,0,1,0,0,1,0,0],"s":1},{"id":"g16b","h":7.7,"m":0.75,"g":[2,0,2,0,0,1,0,1],"s":9},{"id":"h8c","h":9.5,"m":1.0,"g":[2,0,0,0,3,1,1,1],"s":9},{"id":"j16b","h":11.0,"m":0.5,"g":[1,1,0,0,2,0,0,0],"s":9},{"id":"j16a","h":11.1,"m":1.375,"g":[4,0,0,0,1,1,3,2],"s":1},{"id":"k16b","h":12.0,"m":0.125,"g":[0,0,0,0,0,1,0,0],"s":9},{"id":"l16a","h":13.2,"m":1.0,"g":[0,2,2,0,0,0,2,2],"s":1},{"id":"l16b","h":13.3,"m":0.625,"g":[0,0,0,0,0,0,3,2],"s":9},{"id":"m16b","h":14.6,"m":1.375,"g":[1,0,4,0,3,1,0,2],"s":9},{"id":"m16a","h":14.8,"m":1.25,"g":[2,4,2,2,0,0,0,0],"s":1},{"id":"n16a","h":16.2,"m":1.875,"g":[4,0,5,0,2,0,4,0],"s":1},{"id":"n16b","h":16.3,"m":0.75,"g":[0,0,0,0,2,0,4,0],"s":9},{"id":"o16b","h":17.5,"m":0.375,"g":[0,0,3,0,0,0,0,0],"s":9},{"id":"o16a","h":17.5,"m":0.75,"g":[0,3,0,0,0,1,0,2],"s":1},{"id":"p16r","h":19.2,"m":1.5,"g":[4,0,2,0,0,3,3,0],"s":1},{"id":"p16a","h":19.3,"m":1.375,"g":[0,0,2,1,0,5,0,3],"s":1},{"id":"p17a","h":20.7,"m":2.25,"g":[4,4,0,1,2,5,0,2],"s":1},{"id":"p18a","h":22.1,"m":2.0,"g":[4,0,0,0,4,5,3,0],"s":1},{"id":"p19a","h":23.0,"m":2.125,"g":[0,0,4,2,5,2,0,4],"s":1},{"id":"p20a","h":24.1,"m":1.875,"g":[0,3,3,2,0,0,3,4],"s":1},{"id":"p21a","h":25.1,"m":2.25,"g":[5,3,0,0,4,2,0,4],"s":1},{"id":"p21b","h":26.0,"m":2.25,"g":[4,5,0,0,4,0,2,3],"s":9},{"id":"p23a","h":27.2,"m":0.875,"g":[0,0,0,2,0,5,0,0],"s":1},{"id":"p23c","h":28.2,"m":1.5,"g":[0,3,0,0,0,0,4,5],"s":9},{"id":"p24a","h":29.5,"m":3.5,"g":[5,2,2,5,2,5,5,2],"s":1},{"id":"p24b","h":29.5,"m":2.75,"g":[0,1,5,2,2,5,5,2],"s":9},{"id":"p25a","h":30.7,"m":3.375,"g":[0,5,5,0,5,2,5,5],"s":1},{"id":"p25b","h":30.7,"m":2.75,"g":[0,2,0,5,5,5,5,0],"s":9},{"id":"p26","h":31.7,"m":3.0,"g":[1,3,2,5,5,3,0,5],"s":17},{"id":"p27","h":32.4,"m":3.875,"g":[5,5,5,0,5,5,3,3],"s":1}],SEG={"left":[{"a":0,"b":7.9,"t":"Pick A","k":"solo","n":"pick_A"},{"a":7.9,"b":15.1,"t":"Place A","k":"solo","n":"check_A, lower_A, drop_A"},{"a":15.1,"b":21.3,"t":"Hold A","k":"solo","n":"drop_A (holding)"},{"a":21.3,"b":28.1,"t":"Hold A","team":"Lean B on A","k":"team","n":"drop_A (holding)"},{"a":28.1,"b":32.8,"t":"Let go","k":"solo","n":"release_A_after"},{"a":32.8,"b":36.8,"t":"Wait","k":"wait","n":""},{"a":36.8,"b":43.0,"t":"Take C","team":"Hand over C","k":"team","n":"pick_C"},{"a":43.0,"b":48.7,"t":"Carry C","k":"solo","n":"check_C, present_C"},{"a":48.7,"b":56.2,"t":"Place C","k":"solo","n":"lower_C, drop_C, lean_C, withdraw_C"},{"a":56.2,"b":65.4,"t":"Take D","team":"Hand over D","k":"team","n":"pick_D"},{"a":65.4,"b":74.5,"t":"Carry D","k":"solo","n":"check_D, present_D"},{"a":74.5,"b":81.4,"t":"Place D","k":"solo","n":"lower_D, drop_D, lean_D, withdraw_D"},{"a":81.4,"b":91.9,"t":"Done","k":"wait","n":""}],"right":[{"a":0,"b":7.0,"t":"Wait","k":"wait","n":""},{"a":7.0,"b":15.1,"t":"Pick B","k":"solo","n":"pick_B"},{"a":15.1,"b":21.3,"t":"Carry B","k":"solo","n":"present_B"},{"a":21.3,"b":28.1,"t":"Lean B","team":"Lean B on A","k":"team","n":"lower_B, drop_B, lean_B, withdraw_B_first"},{"a":28.1,"b":36.8,"t":"Pick C","k":"solo","n":"pick_C"},{"a":36.8,"b":43.0,"t":"Give C","team":"Hand over C","k":"team","n":"pick_C"},{"a":43.0,"b":52.1,"t":"Pick D","k":"solo","n":"pick_D"},{"a":52.1,"b":56.2,"t":"Hold D","k":"solo","n":"pick_D (holding)"},{"a":56.2,"b":65.4,"t":"Give D","team":"Hand over D","k":"team","n":"pick_D"},{"a":65.4,"b":69.7,"t":"Pick E","k":"solo","n":"pick_E"},{"a":69.7,"b":81.4,"t":"Hold E","k":"solo","n":"present_E (holding)"},{"a":81.4,"b":91.9,"t":"Place E","k":"solo","n":"present_E, lower_E, drop_E, lean_E, withdraw_E"}]},ND={"pick_A": [0, 7.88], "check_A": [7.88, 9.76], "lower_A": [9.76, 11.38], "drop_A": [11.38, 27.78], "release_A_after": [27.78, 32.78], "pick_C": [28.1, 43.04], "check_C": [43.04, 45.4], "present_C": [45.4, 48.68], "lower_C": [48.68, 51.32], "drop_C": [51.32, 52.34], "lean_C": [52.62, 53.88], "withdraw_C": [53.88, 56.16], "pick_D": [44.22, 65.36], "check_D": [65.36, 67.42], "present_D": [67.42, 74.46], "lower_D": [74.46, 76.98], "drop_D": [76.98, 78.0], "lean_D": [78.28, 79.54], "withdraw_D": [79.54, 81.44], "pick_B": [7.72, 14.0], "present_B": [15.12, 21.28], "lower_B": [21.28, 23.26], "drop_B": [23.26, 24.28], "lean_B": [24.56, 25.04], "withdraw_B_first": [25.04, 27.74], "pick_E": [65.4, 69.66], "present_E": [69.66, 85.1], "lower_E": [85.1, 87.32], "drop_E": [87.32, 88.34], "lean_E": [88.62, 89.88], "withdraw_E": [89.88, 91.92]};
+
+// videos: muted loops that play only while on screen; with reduced motion, still pictures with controls
+// the timeline jumps around in its video, so that one is fetched whole: seeking then works on any host
+const whole=v=>fetch(v._s).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{v.src=URL.createObjectURL(b)}).catch(()=>{v.src=v._s});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target._v||e.target;v._on=e.isIntersecting;if(!v._on)return v.pause();if(!v._go)v._go=v.id==='av'?whole(v):Promise.resolve(v.src=v._s);v._go.then(()=>{if(v._on&&!calm)v.play().catch(()=>{if(!e.target._v&&v._on)v.controls=true})})}),{rootMargin:'200px'});
+const prep=(v,n)=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.poster=M+n+'.jpg';v.preload='auto';v._s=M+n+'.mp4';if(calm)v.controls=true};
+$$('video[data-v]').forEach(v=>{prep(v,v.dataset.v);seen.observe(v)});
+
+// drag-to-compare: one side-by-side file drawn twice, so the halves can never drift apart
+$$('.cmp').forEach(el=>{
+  const n=el.dataset.cmp,v=document.createElement('video'),c=document.createElement('canvas');prep(v,n);v.controls=false;c.width=960;c.height=540;
+  el.append(v,c);
+  el.insertAdjacentHTML('beforeend',`<input type="range" min="0" max="100" value="50" id="cmp-${n}" aria-label="Compare ${el.dataset.a} and ${el.dataset.b}"><span class="bar"></span><span class="knob" aria-hidden="true">↔</span><span class="tag" style="left:12px">${el.dataset.a}</span><span class="tag" style="right:12px">${el.dataset.b}</span>`);
+  const r=el.querySelector('input'),g=c.getContext('2d'),still=new Image();let on=false;
+  const draw=()=>{const s=v.readyState>1?v:still,w=v.readyState>1?v.videoWidth:still.naturalWidth,h=v.readyState>1?v.videoHeight:still.naturalHeight;if(!w)return;
+    const p=r.value/100,k=960*p;if(k>0)g.drawImage(s,0,0,w/2*p,h,0,0,k,540);if(p<1)g.drawImage(s,w/2+w/2*p,0,w/2*(1-p),h,k,0,960-k,540)};
+  const mv=()=>{el.querySelector('.bar').style.left=el.querySelector('.knob').style.left=r.value+'%';draw()};
+  still.onload=mv;still.src=M+n+'.jpg';r.oninput=mv;
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const b=el.getBoundingClientRect();r.value=(e.clientX-b.left)/b.width*100;mv()}});
+  const loop=()=>{if(!on)return;draw();requestAnimationFrame(loop)};
+  const look=new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)loop()});look.observe(el);
+  el._v=v;seen.observe(el);mv();
+});
+
+// learning curve
+const svg=$('#plot'),NS='http://www.w3.org/2000/svg';let cur=B.length-1,timer=0;
+// Keep scores in image order and preserve the mean across all eight builds.
+const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
+const bestFive=B.map(k=>mean([...k.g].sort((a,b)=>b-a).slice(0,5)));
+const avg=bestFive.map((_,i)=>mean(bestFive.slice(Math.max(0,i-3),i+1)));
+const NOTE=[[19.3,'Sim fix: cards no longer stick',3.55],[23,'Arms calibrate themselves',4.25],[29.5,'Arm sag corrected',5]];
+function plot(){
+  const W=svg.clientWidth,H=svg.clientHeight,l=34,r=12,t=16,b=44,x=h=>l+h/34*(W-l-r),y=c=>H-b-c/5*(H-t-b);let s='';
+  for(let c=0;c<=5;c++)s+=`<line x1="${l}" x2="${W-r}" y1="${y(c)}" y2="${y(c)}" stroke="#e4ecf7"/><text x="${l-10}" y="${y(c)+4}" text-anchor="end">${c}</text>`;
+  for(let h=0;h<=30;h+=5)s+=`<text x="${x(h)}" y="${H-b+20}" text-anchor="middle">${h}</text>`;
+  s+=`<text x="${(l+W-r)/2}" y="${H-5}" text-anchor="middle">Hours of self-learning</text>`;
+  if(W>400)NOTE.forEach(([h,p,c])=>{const i=B.findIndex(k=>k.h>=h-.2);s+=`<path d="M${x(h)-6} ${y(c)-4}H${x(h)}V${y(Math.max(avg[i],bestFive[i]))-9}" fill="none" stroke="#8fa6c4"/><text class="n" text-anchor="end" x="${x(h)-11}" y="${y(c)}">${p}</text>`});
+  s+=`<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" points="${B.map((k,i)=>x(k.h)+','+y(avg[i])).join(' ')}"/>`;
+  B.forEach((k,i)=>{const on=i===cur;s+=`<g class="d" data-i="${i}"><circle cx="${x(k.h)}" cy="${y(bestFive[i])}" r="${on?8:4.5}" fill="${on?'#15233b':'#7ea6f0'}" stroke="#fff" stroke-width="2"/><title>Batch ${i+1} · Hour ${k.h.toFixed(1)} · Best 5 average ${bestFive[i].toFixed(1)} · All 8 average ${k.m.toFixed(1)}</title></g>`});
+  svg.innerHTML=s;
+}
+function pick(i){cur=(i+B.length)%B.length;const k=B[cur];plot();$('#bt').textContent=`Batch ${cur+1} of ${B.length}, hour ${Math.round(k.h)}`;
+  $('#bm').innerHTML=`${bestFive[cur].toFixed(1)} <small>cards on average in the best 5 builds</small><br><small>${k.m.toFixed(1)} across all 8 builds · ${k.g.filter(c=>c===5).length} of 8 complete</small>`;const im=$('#bi');im.src=M+'batches/'+k.id+'.jpg';im.alt=`Final state of eight simulated builds in batch ${cur+1}`;
+  $('#bg').innerHTML=k.g.map(c=>`<span class="${c===5?'ok':''}">${c}/5</span>`).join('')}
+const stop=()=>{clearInterval(timer);timer=0;$('#play').textContent='Play'};
+const play=()=>{if(timer)return stop();if(cur===B.length-1)pick(0);$('#play').textContent='Pause';timer=setInterval(()=>{pick(cur+1);if(cur===B.length-1)stop()},420)};
+svg.addEventListener('click',e=>{let best=30,hit=-1;svg.querySelectorAll('.d').forEach(g=>{const c=g.lastElementChild.previousElementSibling.getBoundingClientRect(),d=Math.hypot(c.x+c.width/2-e.clientX,c.y+c.height/2-e.clientY);if(d<best){best=d;hit=+g.dataset.i}});if(hit>=0){stop();pick(hit)}});
+$('#play').onclick=play;$('#prev').onclick=()=>{stop();pick(cur-1)};$('#next').onclick=()=>{stop();pick(cur+1)};
+$('#bi').width=1554;$('#bi').height=486;pick(B.length-1);
+const size=new ResizeObserver(plot);size.observe(svg);
+const pre=new IntersectionObserver(([e])=>{if(e.isIntersecting){pre.disconnect();B.forEach(k=>{new Image().src=M+'batches/'+k.id+'.jpg'})}},{rootMargin:'400px'});pre.observe(svg);
+
+// two-arm timeline, tied to the video
+const T=91.9,av=$('#av'),col={left:'--left',right:'--right'};
+$('#lanes').innerHTML=['left','right'].map(a=>`<div class="lane"><b>${a==='left'?'Left arm':'Right arm'}</b>${SEG[a].map(s=>`<button ${s.k==='wait'?'class="wait" tabindex="-1"':''} data-a="${s.a}" data-b="${s.b}" title="${s.n?'Graph steps: '+s.n:s.t}" style="left:${s.a/T*100}%;width:calc(${(s.b-s.a)/T*100}% - 2px);--c:var(${s.k==='team'?'--team':s.k==='wait'?'--wait':col[a]})">${s.t}</button>`).join('')}</div>`).join('')+`<div class="axis">${[0,20,40,60,80,92].map(t=>`<span style="left:${t/92*100}%">${t} s</span>`).join('')}</div><i id="head"></i>`;
+const bs=$$('#lanes button'),box=$('.lanes'),hd=$('#head');
+bs.forEach(b=>b.onclick=()=>{if(!b.classList.contains('wait')){av.currentTime=b.dataset.a/3+.05;tick()}});
+const gn=$$('#graph .nd');gn.forEach(g=>g.style.setProperty('--c',/^(pick|check)_[CD]$/.test(g.dataset.n)?'var(--team)':/_(A|C|D)(_|$)/.test(g.dataset.n)?'var(--left)':'var(--right)'));
+function tick(){const t=av.currentTime*3;gn.forEach(g=>{const k=ND[g.dataset.n];g.classList.toggle('on',!!k&&t>=k[0]&&t<k[1])});const w=$('#lanes').clientWidth,x=78+(w-78)*Math.min(t/T,1);hd.style.left=x+'px';bs.forEach(b=>b.classList.toggle('on',t>=b.dataset.a&&t<b.dataset.b));
+  if(box.scrollWidth>box.clientWidth+4&&!av.paused)box.scrollLeft=x-box.clientWidth/2}
+let last=0;const run=n=>{if(n-last>60){last=n;if(!av.paused)tick()}requestAnimationFrame(run)};requestAnimationFrame(run);av.addEventListener('seeked',tick);tick();
+
+const links=$$('nav a'),secs=links.map(a=>$(a.getAttribute('href')));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach((a,i)=>a.classList.toggle('on',secs[i]===e.target))}),{rootMargin:'-45% 0px -50%'});secs.forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
