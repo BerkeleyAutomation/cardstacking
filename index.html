@@ -68,27 +68,48 @@ h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800}
 .knob{position:absolute;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0004;pointer-events:none;display:grid;place-items:center;color:var(--accent);font-weight:800}
 .tag{position:absolute;bottom:12px;font-size:.86rem;font-weight:700;background:#0b1220b8;color:#fff;padding:4px 12px;border-radius:99px;pointer-events:none}
 
-.learn{display:grid;grid-template-columns:1fr 1.14fr;gap:22px;align-items:stretch}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.learn .frame{margin-top:16px;border:0;border-radius:9px}
+.learn video{aspect-ratio:16/9}
+.learn .cap{margin-top:auto;padding-top:12px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column}
 .pane h3{font-size:1.02rem}
-#plot{width:100%;height:380px;flex:1 0 290px;margin-top:8px;overflow:visible}
+#plot{width:100%;height:0;flex:1 0 230px;margin-top:12px;cursor:pointer}
+#plot:focus:not(:focus-visible){outline:none}
+#plot:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+#plot .d:hover circle{fill:var(--text)}
+.chart-foot{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.trend,.added{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:.88rem}
+.trend::before,.added::before{content:"";background:var(--accent);border-radius:3px;width:20px;height:3px}
+.added::before{width:11px;height:11px}
 #plot text{font:13px Inter,sans-serif;fill:var(--dim)}#plot .n{fill:var(--text);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
-#plot{cursor:pointer}
-.ctl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.ctl .btn{padding:8px 16px}
-.learn>.pane:nth-child(2){justify-content:space-between}.ctl p{color:var(--dim);font-size:.93rem}
-.wall{position:relative;margin-top:12px}
+#batch:not([hidden]){display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:20px;margin-top:22px;padding:18px}
+#batch h3{font-size:1.1rem}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl .btn{padding:8px 14px;min-width:44px}
+#play{min-width:82px}
+#closeBatch{margin-left:auto}
+.wall{position:relative;overflow:hidden;border-radius:9px}
 .wall .g{position:absolute;inset:0;display:grid;grid-template:1fr 1fr/repeat(4,1fr)}
 .wall .g span{margin:6px;place-self:start;font-size:.84rem;font-weight:700;border-radius:99px;padding:1px 9px;background:#fffffff0;color:var(--text);font-variant-numeric:tabular-nums}
 .wall .g .ok{background:#0b7a5c;color:#fff}
-.big{font-size:2rem;font-weight:800;line-height:1.1;margin-top:14px;font-variant-numeric:tabular-nums}.big small{font-size:.95rem;font-weight:500;color:var(--dim)}
-.grow{margin-top:24px}.grow .pane{justify-content:center;gap:10px}.grow .nodes i{font-size:.95rem;padding:8px 14px}
+#bm{font-variant-numeric:tabular-nums;font-size:.95rem;line-height:1.55;color:var(--dim);margin-top:8px}
+#bm b{color:var(--text);font-size:1.4rem;margin-right:5px}
+.grow{margin-top:22px}
+.grow header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .row{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;margin-top:14px}
 .row p{font-size:.93rem;color:var(--dim)}.row p b{display:block;color:var(--text);font-size:1.02rem}
-.nodes{overflow:hidden;display:flex;flex-wrap:wrap;gap:7px 20px}
-.nodes i{position:relative;font-style:normal;font-size:.9rem;font-weight:600;padding:6px 13px;border-radius:9px;background:#e8eef7;color:var(--text)}
+.nodes{display:grid;grid-template-columns:repeat(8,1fr);gap:8px 20px;overflow:hidden}
+.nodes i{position:relative;font-style:normal;font-size:.93rem;font-weight:600;padding:7px 2px;text-align:center;border-radius:9px;background:#e8eef7;color:var(--text)}
 .nodes i.new{background:var(--accent);color:#fff}
 .nodes i+i::before{content:"";position:absolute;left:-17px;top:50%;width:13px;height:2px;background:#9db1cb}
 
+@media(max-width:1039px){.nodes{column-gap:12px}.nodes i{font-size:.84rem}.nodes i+i::before{left:-10px;width:8px}}
+@media(max-width:919px){.nodes{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:450px){.nodes{grid-template-columns:.71fr 1.32fr 1.05fr 1.2fr;column-gap:9px}.nodes i{font-size:clamp(.72rem,3.45vw,.84rem)}.nodes i+i::before{left:-8px;width:7px}.grow{padding:14px}.grow header .added{font-size:.8rem}.grow .row p b{display:inline;margin-right:8px}}
+@media(max-width:1039px){#batch:not([hidden]){grid-template-columns:1fr 1.3fr}.learn{gap:16px}.learn .pane{padding:14px}}
+@media(max-width:860px){#batch:not([hidden]){grid-template-columns:1fr}.wall .g span{margin:3px;padding:1px 6px;font-size:.77rem}}
+@media(max-width:420px){.ctl .btn{padding:6px 10px}#play{min-width:70px}.ctl{gap:5px}}
 .arms{max-width:900px;margin:auto}
 .arms video{aspect-ratio:16/9}
 .lanes{overflow-x:auto;margin-top:14px}.lanes>div{min-width:820px;position:relative;padding:2px 0}
@@ -165,7 +186,7 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <p class="lead">GPT-6 Astra writes the scene in RoboSimStudio: table, mat, holder, cards and both arms, each a physically simulated object.</p>
   <div class="two">
     <figure><div class="frame"><video data-v="rss_build" aria-label="RoboSimStudio: the scene grows from an empty table to the full bench"></video></div><figcaption class="cap"><b>From an empty scene to the full bench.</b> Replay of the build steps in RoboSimStudio.</figcaption></figure>
-    <figure><div class="frame cmp" data-speed="2×" data-cmp="human_sim" data-a="Human" data-b="Simulation"></div><figcaption class="cap"><b>Drag to compare.</b> The simulated cards follow the human demonstration.</figcaption></figure>
+    <figure><div class="frame cmp" data-speed="2×" data-cmp="human_sim" data-a="Real world" data-b="Simulation"></div><figcaption class="cap"><b>Drag to compare.</b> The simulated cards follow the human demonstration.</figcaption></figure>
   </div>
 </div></section>
 
@@ -173,16 +194,35 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <h2>Self-learning: from 1 card to full builds</h2>
   <p class="lead">Claude Opus 5.5 edits the policy, runs eight builds in simulation, reads what fell, and tries again.</p>
   <div class="learn">
-    <div class="pane"><h3>Average cards stacked in the best 5 builds</h3><svg id="plot" role="img" aria-label="Average cards stacked in the five highest-scoring builds per batch, from 1.4 to 5.0 over 32 hours. The last batch averaged 3.9 across all eight builds."></svg>
-      <div class="ctl"><button class="btn main" id="play">Play</button><button class="btn" id="prev" aria-label="Previous batch">‹</button><button class="btn" id="next" aria-label="Next batch">›</button><p>Each dot averages the five highest scores in a batch. The line averages the last four dots. Pick a dot to see all eight builds.</p></div></div>
-    <div class="pane"><h3 id="bt"></h3><p class="big" id="bm" aria-live="polite"></p><div class="wall"><img id="bi" alt=""><div class="g" id="bg"></div></div><p class="cap">How each of the eight simulated builds ended, with cards at their goal. Every build gets a different arm error, sized to what we measured on the real robot.</p></div>
+    <figure class="pane">
+      <h3>Self Learning Iterations</h3>
+      <div class="frame" data-speed="50×"><video data-v="trials" aria-label="Simulated trials with dropped cards and collisions, ending in full builds"></video></div>
+      <figcaption class="cap">25 simulated trials, from dropped cards to full builds.</figcaption>
+    </figure>
+    <div class="pane">
+      <h3>Average cards stacked in the best 5 builds</h3>
+      <svg id="plot" tabindex="0" role="group" aria-controls="batch" aria-label="Best five of eight builds per batch, from 1.4 to 5.0 cards over 32 hours. Use the arrow keys to explore batches or Escape to close results."></svg>
+      <p class="cap chart-foot"><span>Pick a dot to see all 8 builds.</span><span class="trend">4-batch average</span></p>
+    </div>
   </div>
-  <div class="learn grow">
-    <figure><div class="frame" data-speed="50×"><video data-v="trials" aria-label="Simulated trials with dropped cards and collisions, ending in full builds"></video></div><figcaption class="cap"><b>What failure looks like.</b> 25 simulated trials, from dropped cards to full builds.</figcaption></figure>
-    <div class="pane"><h3>Real failures shaped the graph</h3>
-      <div class="row"><p><b>First graph</b>26 steps</p><div class="nodes"><i>Pick</i><i>Carry</i><i>Place</i></div></div>
-      <div class="row"><p><b>Final graph</b>51 steps</p><div class="nodes"><i>Pick</i><i class="new">Check grip</i><i class="new">Regrasp</i><i>Carry</i><i class="new">Lower</i><i class="new">Drop</i><i class="new">Lean</i><i class="new">Withdraw</i></div></div>
-      <p class="cap">Steps for one card. The agent added the blue ones after the first real runs showed where cards fall. Practice then tuned how each step moves.</p></div>
+  <div class="frame" id="batch" role="region" aria-labelledby="bt" hidden>
+    <div>
+      <h3 id="bt"></h3>
+      <p id="bm" aria-live="polite"></p>
+      <p class="cap">Each build uses a different arm error based on real robot measurements.</p>
+      <div class="ctl">
+        <button class="btn main" id="play">Play</button>
+        <button class="btn" id="prev" aria-label="Previous batch">‹</button>
+        <button class="btn" id="next" aria-label="Next batch">›</button>
+        <button class="btn" id="closeBatch" aria-label="Close batch results">Close</button>
+      </div>
+    </div>
+    <div class="wall"><img id="bi" width="1554" height="486" alt=""><div class="g" id="bg"></div></div>
+  </div>
+  <div class="pane grow">
+    <header><h3>Failures Shape Graph</h3><span class="added">Added step</span></header>
+    <div class="row"><p><b>First graph</b>26 steps</p><div class="nodes"><i>Pick</i><i>Carry</i><i>Place</i></div></div>
+    <div class="row"><p><b>Final graph</b>51 steps</p><div class="nodes"><i>Pick</i><i class="new">Check grip</i><i class="new">Regrasp</i><i>Carry</i><i class="new">Lower</i><i class="new">Drop</i><i class="new">Lean</i><i class="new">Withdraw</i></div></div>
   </div>
 </div></section>
 
@@ -360,7 +400,7 @@ $$('.cmp').forEach(el=>{
 });
 
 // learning curve
-const svg=$('#plot'),NS='http://www.w3.org/2000/svg';let cur=B.length-1,timer=0;
+const svg=$('#plot'),batch=$('#batch');let cur=-1,timer=0;
 // Keep scores in image order and preserve the mean across all eight builds.
 const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
 const bestFive=B.map(k=>mean([...k.g].sort((a,b)=>b-a).slice(0,5)));
@@ -373,19 +413,51 @@ function plot(){
   s+=`<text x="${(l+W-r)/2}" y="${H-5}" text-anchor="middle">Hours of self-learning</text>`;
   if(W>400)NOTE.forEach(([h,p,c])=>{const i=B.findIndex(k=>k.h>=h-.2);s+=`<path d="M${x(h)-6} ${y(c)-4}H${x(h)}V${y(Math.max(avg[i],bestFive[i]))-9}" fill="none" stroke="#8fa6c4"/><text class="n" text-anchor="end" x="${x(h)-11}" y="${y(c)}">${p}</text>`});
   s+=`<polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" points="${B.map((k,i)=>x(k.h)+','+y(avg[i])).join(' ')}"/>`;
-  B.forEach((k,i)=>{const on=i===cur;s+=`<g class="d" data-i="${i}"><circle cx="${x(k.h)}" cy="${y(bestFive[i])}" r="${on?8:4.5}" fill="${on?'#15233b':'#7ea6f0'}" stroke="#fff" stroke-width="2"/><title>Batch ${i+1} · Hour ${k.h.toFixed(1)} · Best 5 average ${bestFive[i].toFixed(1)} · All 8 average ${k.m.toFixed(1)}</title></g>`});
+  B.forEach((k,i)=>{const on=i===cur;s+=`<g class="d" data-i="${i}"><circle cx="${x(k.h)}" cy="${y(bestFive[i])}" r="${on?8:4.5}" fill="${on?'#15233b':'#7ea6f0'}" stroke="#fff" stroke-width="2"/><title>Batch ${i+1} · Hour ${k.h.toFixed(1)}</title></g>`});
   svg.innerHTML=s;
 }
-function pick(i){cur=(i+B.length)%B.length;const k=B[cur];plot();$('#bt').textContent=`Batch ${cur+1} of ${B.length}, hour ${Math.round(k.h)}`;
-  $('#bm').innerHTML=`${bestFive[cur].toFixed(1)} <small>cards on average in the best 5 builds</small><br><small>${k.m.toFixed(1)} across all 8 builds · ${k.g.filter(c=>c===5).length} of 8 complete</small>`;const im=$('#bi');im.src=M+'batches/'+k.id+'.jpg';im.alt=`Final state of eight simulated builds in batch ${cur+1}`;
-  $('#bg').innerHTML=k.g.map(c=>`<span class="${c===5?'ok':''}">${c}/5</span>`).join('')}
+function pick(i){
+  const opening=batch.hidden;
+  cur=(i+B.length)%B.length;
+  const k=B[cur],complete=k.g.filter(c=>c===5).length;
+  $('#bt').textContent=`Batch ${cur+1} of ${B.length} · ${k.h.toFixed(1)} hours`;
+  $('#bm').innerHTML=`<b>${bestFive[cur].toFixed(1)}</b> cards on average in the best 5 builds<br>${k.m.toFixed(1)} across all 8 builds · ${complete} of 8 complete`;
+  const im=$('#bi');
+  im.src=M+'batches/'+k.id+'.jpg';
+  im.alt=`Final state of eight simulated builds in batch ${cur+1}`;
+  $('#bg').innerHTML=k.g.map(c=>`<span class="${c===5?'ok':''}">${c}/5</span>`).join('');
+  batch.hidden=false;
+  plot();
+  if(opening)batch.scrollIntoView({block:'nearest',behavior:calm?'instant':'smooth'});
+}
 const stop=()=>{clearInterval(timer);timer=0;$('#play').textContent='Play'};
+function closeBatch(){
+  stop();cur=-1;batch.hidden=true;plot();svg.focus({preventScroll:true});
+  svg.scrollIntoView({block:'nearest',behavior:calm?'instant':'smooth'});
+}
 const play=()=>{if(timer)return stop();if(cur===B.length-1)pick(0);$('#play').textContent='Pause';timer=setInterval(()=>{pick(cur+1);if(cur===B.length-1)stop()},420)};
-svg.addEventListener('click',e=>{let best=30,hit=-1;svg.querySelectorAll('.d').forEach(g=>{const c=g.lastElementChild.previousElementSibling.getBoundingClientRect(),d=Math.hypot(c.x+c.width/2-e.clientX,c.y+c.height/2-e.clientY);if(d<best){best=d;hit=+g.dataset.i}});if(hit>=0){stop();pick(hit)}});
+svg.addEventListener('click',e=>{
+  let best=24,hit=-1;
+  svg.querySelectorAll('circle').forEach((c,i)=>{
+    const rect=c.getBoundingClientRect(),d=Math.hypot(rect.x+rect.width/2-e.clientX,rect.y+rect.height/2-e.clientY);
+    if(d<best){best=d;hit=i}
+  });
+  if(hit>=0){stop();pick(hit)}
+});
+svg.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Enter',' ','Home','End'].includes(e.key))return;
+  e.preventDefault();stop();
+  if(e.key==='ArrowLeft')pick(cur<0?B.length-1:cur-1);
+  else if(e.key==='ArrowRight')pick(cur+1);
+  else if(e.key==='Home')pick(0);
+  else if(e.key==='End')pick(B.length-1);
+  else pick(cur<0?0:cur);
+});
+$('#learning').addEventListener('keydown',e=>{if(e.key==='Escape'&&!batch.hidden)closeBatch()});
+$('#closeBatch').onclick=closeBatch;
 $('#play').onclick=play;$('#prev').onclick=()=>{stop();pick(cur-1)};$('#next').onclick=()=>{stop();pick(cur+1)};
-$('#bi').width=1554;$('#bi').height=486;pick(B.length-1);
 const size=new ResizeObserver(plot);size.observe(svg);
-const pre=new IntersectionObserver(([e])=>{if(e.isIntersecting){pre.disconnect();B.forEach(k=>{new Image().src=M+'batches/'+k.id+'.jpg'})}},{rootMargin:'400px'});pre.observe(svg);
+plot();
 
 // two-arm timeline, tied to the video
 const T=91.9,av=$('#av'),col={left:'--left',right:'--right'};
