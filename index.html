@@ -37,8 +37,8 @@ h3{font-size:1.15rem;font-weight:700}
 /* Cover the smaller 20X label already in the ten-build recording. */
 .frame[data-speed="20×"]::after{background:#fff;min-width:8%;min-height:8%}
 
-.hero{text-align:center;padding-block:30px 40px}
-.hero time{display:block;color:var(--dim);font-size:.95rem;font-weight:500;margin-bottom:8px}
+.hero{position:relative;text-align:center;padding-block:30px 40px}
+.hero time{position:absolute;top:8px;left:clamp(16px,2vw,24px);color:var(--dim);font-size:1.1875rem;font-weight:500;line-height:1.1}
 .hero .btn.main{background:var(--navy);border-color:var(--navy)}
 .hero .cap{font-size:1rem;text-wrap:balance}
 .hero .cap span{display:block}
@@ -157,7 +157,7 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
 <nav aria-label="Sections"><a href="#pipeline">Pipeline</a><a href="#real2sim">Real2Sim</a><a href="#learning">Self-learning</a><a href="#arms">Two arms</a><a href="#sim2real">Sim2Real</a><a href="#bart">BART</a></nav>
 
 <header class="hero" id="top"><div class="wrap wide">
-  <time datetime="2026-12-18">18 Dec 2026</time>
+  <time datetime="2026-12-18">Dec 18, 2026</time>
   <h1>Card Stacking with Agentic Real2Sim2Real</h1>
   <p class="auth"><a href="https://uksangyoo.github.io/">Uksang Yoo</a>, <a href="https://github.com/akourakin">Anton Kourakin</a>, <a href="https://ehehee.github.io/">Shuangyu Xie</a>, <a href="https://keplerc.github.io/">Kaiyuan Chen</a>, <a href="https://goldberg.berkeley.edu/">Ken Goldberg</a></p>
   <p class="aff">University of California, Berkeley</p>
