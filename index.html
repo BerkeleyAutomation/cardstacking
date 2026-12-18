@@ -136,7 +136,7 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <a class="logo" href="https://autolab.berkeley.edu/"><img src="media/autolab.svg" width="295" height="90" alt="AUTOLab"></a>
   <div class="btns"><a class="btn main" href="https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit">BART toolkit</a><a class="btn" href="#sim2real">Ten builds in a row</a></div>
   <figure><div class="frame" data-speed="4×"><video data-v="hero" aria-label="Two robot arms build a five-card structure at four times real speed"></video></div>
-  <figcaption class="cap">The real robot stacks five cards in 92 seconds, shown at 4×.</figcaption></figure>
+  <figcaption class="cap">The real robot stacks five cards in 92 seconds.</figcaption></figure>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -164,8 +164,8 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <h2>Real2Sim: the agent rebuilds the bench</h2>
   <p class="lead">GPT-6 Astra writes the scene in RoboSimStudio: table, mat, holder, cards and both arms, each a physical object.</p>
   <div class="two">
-    <figure><div class="frame"><video data-v="rss_build" aria-label="RoboSimStudio: the scene grows from an empty table to the full bench"></video></div><figcaption class="cap"><b>From an empty scene to the full bench.</b> Replay of the build steps in RoboSimStudio. The practice runs below use an earlier twin of the same bench.</figcaption></figure>
-    <figure><div class="frame cmp" data-speed="2×" data-cmp="human_sim" data-a="Human" data-b="Simulation"></div><figcaption class="cap"><b>Drag to compare.</b> The human video and the simulated cards following the same steps, at 2×.</figcaption></figure>
+    <figure><div class="frame"><video data-v="rss_build" aria-label="RoboSimStudio: the scene grows from an empty table to the full bench"></video></div><figcaption class="cap"><b>From an empty scene to the full bench.</b> Replay of the build steps in RoboSimStudio.</figcaption></figure>
+    <figure><div class="frame cmp" data-speed="2×" data-cmp="human_sim" data-a="Human" data-b="Simulation"></div><figcaption class="cap"><b>Drag to compare.</b> The simulated cards follow the human demonstration.</figcaption></figure>
   </div>
 </div></section>
 
@@ -178,7 +178,7 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
     <div class="pane"><h3 id="bt"></h3><p class="big" id="bm" aria-live="polite"></p><div class="wall"><img id="bi" alt=""><div class="g" id="bg"></div></div><p class="cap">How each of the eight simulated builds ended, with cards at their goal. Every build gets a different arm error, sized to what we measured on the real robot.</p></div>
   </div>
   <div class="learn grow">
-    <figure><div class="frame" data-speed="50×"><video data-v="trials" aria-label="Simulated trials with dropped cards and collisions, ending in full builds"></video></div><figcaption class="cap"><b>What failure looks like.</b> 25 simulated trials at 50×, most with a mistake added on purpose, ending in full builds.</figcaption></figure>
+    <figure><div class="frame" data-speed="50×"><video data-v="trials" aria-label="Simulated trials with dropped cards and collisions, ending in full builds"></video></div><figcaption class="cap"><b>What failure looks like.</b> 25 simulated trials, from dropped cards to full builds.</figcaption></figure>
     <div class="pane"><h3>Real failures shaped the graph</h3>
       <div class="row"><p><b>First graph</b>26 steps</p><div class="nodes"><i>Pick</i><i>Carry</i><i>Place</i></div></div>
       <div class="row"><p><b>Final graph</b>51 steps</p><div class="nodes"><i>Pick</i><i class="new">Check grip</i><i class="new">Regrasp</i><i>Carry</i><i class="new">Lower</i><i class="new">Drop</i><i class="new">Lean</i><i class="new">Withdraw</i></div></div>
@@ -192,7 +192,7 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <div class="arms"><div class="frame" data-speed="1×"><video data-v="arms1x" id="av" aria-label="The real build in real time, each gripper labelled with its current step"></video></div>
     <div class="lanes" tabindex="0" role="region" aria-label="What each arm does over the 92 seconds"><div id="lanes"></div></div>
     <div class="key"><span><i style="background:var(--left)"></i>Left arm on its own</span><span><i style="background:var(--right)"></i>Right arm on its own</span><span><i style="background:var(--team)"></i>Both arms together</span><span><i style="background:var(--wait)"></i>Waiting or finished</span></div>
-    <p class="cap" style="text-align:center">Real robot at 1×. Click a step to jump to it.</p></div>
+    <p class="cap" style="text-align:center">Click a step to jump to it.</p></div>
   <div class="frame gbox" tabindex="0" role="region" aria-label="Policy graph"><svg viewBox="8 84 1864 384" id="graph" role="img" aria-label="Policy graph with one lane per arm. Steps for both arms sit between the lanes. Dashed links show where one arm waits for the other."><defs><marker id="ah-left" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ah-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker><marker id="ah-both" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ah-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#62758f"/></marker></defs><rect x="12" y="88" width="1856" height="54" rx="10" fill="#eef2fd"/><text class="rowl" x="24" y="120.0" fill="#2563eb">Left arm</text>
 <rect x="12" y="146" width="1856" height="54" rx="10" fill="#f4effb"/><text class="rowl" x="24" y="178.0" fill="#7c3aed">Both arms</text>
 <rect x="12" y="204" width="1856" height="54" rx="10" fill="#fff0e6"/><text class="rowl" x="24" y="236.0" fill="#ea580c">Right arm</text>
@@ -297,8 +297,8 @@ nav a.on{color:var(--text)}nav a.on::before{background:var(--accent);border-colo
   <h2>Sim2Real: the same build on the real bench</h2>
   <p class="lead">The build in simulation and on the robot, then ten real builds in a row.</p>
   <div class="two">
-    <figure><div class="frame cmp" data-speed="4×" data-cmp="sim_real" data-a="Simulation" data-b="Real"></div><figcaption class="cap"><b>Drag to compare.</b> Two separate runs, lined up step by step, at 4×.</figcaption></figure>
-    <figure><div class="frame" data-speed="20×"><video data-v="ten_builds" aria-label="Ten real builds in a row with a running count of stacked cards"></video></div><figcaption class="cap"><b>Ten builds in 21 minutes, at 20×.</b> 48 of 50 cards stacked. Nine builds finished; the last one fell on the fourth card. A person reset the cards between builds.</figcaption></figure>
+    <figure><div class="frame cmp" data-speed="4×" data-cmp="sim_real" data-a="Simulation" data-b="Real"></div><figcaption class="cap"><b>Drag to compare.</b> Two runs lined up step by step.</figcaption></figure>
+    <figure><div class="frame" data-speed="20×"><video data-v="ten_builds" aria-label="Ten real builds in a row with a running count of stacked cards"></video></div><figcaption class="cap"><b>Ten builds in 21 minutes.</b> 48 of 50 cards stacked. Nine builds finished; the last one fell on the fourth card. A person reset the cards between builds.</figcaption></figure>
   </div>
 </div></section>
 
